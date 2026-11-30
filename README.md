@@ -4,6 +4,8 @@ VaultDrop is an open-source, zero-knowledge web platform for securely encrypting
 
 ## Features
 
+  **AWS OFF CAMPUS CODE**
+  XHTQD4
 - **Supported Media Formats**
   - **Photos:** `.jpg`, `.jpeg`, `.png`, `.heic`
   - **Videos:** `.mp4`, `.mov`, `.mkv`
