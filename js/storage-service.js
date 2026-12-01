@@ -323,7 +323,15 @@ class VaultStorageService {
     if (!this.auth.currentUser) {
       if (safeTtl <= 360) {
         onProgress?.('Connecting anonymously...', 15);
-        await this.signInAsGuest();
+        try {
+          await this.signInAsGuest();
+        } catch (err) {
+          if (err?.code !== 'auth/admin-restricted-operation') {
+            throw err;
+          }
+          // Anonymous Auth is disabled in Firebase Console; proceed with guest fallback
+          // in case Firestore rules allow public <=6h writes, otherwise surface clear guidance.
+        }
       } else {
         throw new Error(
           'Sign in required for share links active longer than 6 hours.'
@@ -350,10 +358,10 @@ class VaultStorageService {
     const batch = writeBatch(this.db);
     batch.set(shareRef, {
       shareId,
-      ownerUid: this.auth.currentUser.uid,
+      ownerUid: this.auth.currentUser?.uid || 'guest-unauthenticated',
       ownerLabel:
         this.currentUser?.displayName ||
-        this.auth.currentUser.email ||
+        this.auth.currentUser?.email ||
         'Anonymous Vault',
       category,
       ahnuSize: ahnuBytes.byteLength,
@@ -377,7 +385,16 @@ class VaultStorageService {
     }
 
     onProgress?.('Uploading encrypted .ahnu to Firestore...', 85);
-    await batch.commit();
+    try {
+      await batch.commit();
+    } catch (err) {
+      if (!this.auth.currentUser && err?.code === 'permission-denied') {
+        throw new Error(
+          'Enable Anonymous sign-in in Firebase Console (Authentication → Sign-in method) to create links without logging in.'
+        );
+      }
+      throw err;
+    }
     onProgress?.('Share link active!', 100);
 
     return {
