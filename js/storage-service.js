@@ -319,11 +319,16 @@ class VaultStorageService {
       };
     }
 
-    // Firebase Mode
+    // Firebase Mode: links up to 6 hours (360 min) work without manual sign-in
     if (!this.auth.currentUser) {
-      throw new Error(
-        'Please sign in (or continue as Guest) to create a shared vault link.'
-      );
+      if (safeTtl <= 360) {
+        onProgress?.('Connecting anonymously...', 15);
+        await this.signInAsGuest();
+      } else {
+        throw new Error(
+          'Sign in required for share links active longer than 6 hours.'
+        );
+      }
     }
 
     const {

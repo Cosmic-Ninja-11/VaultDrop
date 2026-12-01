@@ -273,11 +273,13 @@ function setTtlMinutes(minutes) {
   if (slider) slider.value = String(clamped);
 
   if (clamped < 60) {
-    $('ttl-summary').textContent = `Expires in ${clamped} min`;
+    $('ttl-summary').textContent = `Expires in ${clamped} min · No sign-in`;
+  } else if (clamped <= 360) {
+    $('ttl-summary').textContent = `Expires in ${hours} hr${hours === 1 ? '' : 's'} · No sign-in`;
   } else if (clamped === 1440) {
-    $('ttl-summary').textContent = 'Expires in 24 hours (Max limit)';
+    $('ttl-summary').textContent = 'Expires in 24 hours (Max) · Sign-in required';
   } else {
-    $('ttl-summary').textContent = `Expires in ${hours} hr${hours === 1 ? '' : 's'}`;
+    $('ttl-summary').textContent = `Expires in ${hours} hrs · Sign-in required`;
   }
 
   document.querySelectorAll('.ttl-pill').forEach((btn) => {
@@ -396,9 +398,10 @@ async function handleCreateShareLink() {
 
   if (
     storageService.mode === 'firebase' &&
-    !storageService.currentUser
+    !storageService.currentUser &&
+    state.ttlMinutes > 360
   ) {
-    showToast('Sign in (or continue as Guest) to create a Firebase share link.', 'info');
+    showToast('Sign in required for links active longer than 6 hours (up to 24h).', 'info');
     openModal('modal-auth');
     return;
   }
