@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8fb" />
+    <meta
+      name="description"
+      content="Learn how VaultDrop encrypts files, where encrypted share data is stored, and what information its services can access."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <title>Security &amp; Data Handling — VaultDrop</title>
+  </head>
+  <body class="security-page">
+    <div class="bg-ambient" aria-hidden="true"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="./" class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <img src="./assets/logo.svg" alt="" width="36" height="36" />
+          </span>
+          <span class="brand-text">
+            <strong>VaultDrop</strong>
+            <span class="badge-ahnu">.ahnu</span>
+          </span>
+        </a>
+        <a class="btn btn-outline btn-sm" href="./">Back to VaultDrop</a>
+      </div>
+    </header>
+
+    <main class="container main-content security-main">
+      <article class="security-document">
+        <header class="security-heading">
+          <span class="chip">SECURITY &amp; DATA HANDLING</span>
+          <h1>What happens to your files?</h1>
+          <p>
+            VaultDrop encrypts media in your browser before it is shared. It is
+            not a peer-to-peer transfer bridge: cross-device share links use
+            Firebase to store and deliver the encrypted container.
+          </p>
+        </header>
+
+        <section class="card security-section">
+          <h2>File flow</h2>
+          <ol class="security-flow">
+            <li>
+              <strong>Encrypt in your browser.</strong> Your selected media and
+              its filename/type metadata are packaged and encrypted into an
+              <code>.ahnu</code> container using AES-256-GCM. The password is
+              used in the browser and is not included in the share upload.
+            </li>
+            <li>
+              <strong>Choose how to share.</strong> Downloading saves the
+              encrypted output through your browser. Creating a share link
+              stores the encrypted container: in this browser's IndexedDB in
+              Local Sandbox mode, or as chunks in the Firebase Firestore project
+              configured for VaultDrop.
+            </li>
+            <li>
+              <strong>Decrypt in the recipient's browser.</strong> A share link
+              retrieves the encrypted container. The recipient needs the
+              password to decrypt and view the original media.
+            </li>
+          </ol>
+        </section>
+
+        <section class="card security-section">
+          <h2>What is stored—and where</h2>
+          <ul>
+            <li>
+              <strong>Original, unencrypted media:</strong> The app reads it in
+              the browser to encrypt or preview it. Its share-upload code sends
+              the encrypted <code>.ahnu</code> bytes, not the original media
+              bytes.
+            </li>
+            <li>
+              <strong>Firebase share links:</strong> Firestore stores the
+              encrypted container and link metadata such as share ID, account
+              UID/owner label, media category, encrypted size, chunk count, and
+              creation/expiry times. The filename, MIME type, and original
+              contents are inside the encrypted container.
+            </li>
+            <li>
+              <strong>Local Sandbox links:</strong> IndexedDB stores the
+              encrypted container in the browser that created it; those links
+              do not provide cross-device sharing.
+            </li>
+            <li>
+              <strong>Sign-in:</strong> If Firebase authentication is enabled
+              and you sign in, authentication details are handled by the
+              configured Firebase project.
+            </li>
+          </ul>
+        </section>
+
+        <section class="card security-section">
+          <h2>No direct device-to-device bridge</h2>
+          <p>
+            VaultDrop does not establish a live peer-to-peer connection between
+            sender and recipient. Cross-device sharing goes through the
+            configured Firebase backend; Local Sandbox is limited to one
+            browser. So this is not “files are never stored”: share links store
+            encrypted file data until it is deleted or removed by backend
+            retention policies.
+          </p>
+          <p>
+            The app refuses to fetch a link after its expiry time. Expiry is an
+            access limit, not a guarantee that Firebase immediately deletes the
+            stored bytes. Firebase TTL/cleanup must be configured separately
+            for backend deletion. Revoking a link in the app requests deletion
+            of its Firestore share record and chunks.
+          </p>
+        </section>
+
+        <section class="card security-section">
+          <h2>Inspect the implementation</h2>
+          <p>
+            The app encrypts the selected file in the browser, then Firebase
+            mode writes chunks of those encrypted bytes to Firestore:
+          </p>
+          <pre class="security-code"><code>// Browser encryption (app.js)
+const { ahnuBytes } = await encryptToAhnu(file, pw);
+
+// Firebase share storage (storage-service.js)
+batch.set(chunkRef, {
+  index: i,
+  data: uint8ToBase64(slice),
+});
+await batch.commit();</code></pre>
+          <p>
+            The share flow passes <code>ahnuBytes</code> to the storage service;
+            the Firebase implementation persists those ciphertext chunks
+            instead of opening a direct sender-to-recipient connection. Review
+            the
+            <a href="./js/crypto-ahnu.js">browser encryption code</a>,
+            <a href="./js/app.js">app share flow</a>, and
+            <a href="./js/storage-service.js">storage implementation</a>.
+          </p>
+        </section>
+
+        <p class="security-note">
+          Security also depends on choosing a strong, unique password, protecting
+          your share link, and the rules and retention settings of the Firebase
+          project used by this deployment.
+        </p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <a class="footer-home-link" href="./">VaultDrop home</a>
+        <span class="footer-credit">Security &amp; data handling</span>
+      </div>
+    </footer>
+  </body>
+</html>

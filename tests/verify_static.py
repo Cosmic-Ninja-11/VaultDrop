@@ -9,6 +9,20 @@ for asset in ["css/styles.css", "js/app.js"]:
     assert asset in html, f"Missing reference to {asset} in index.html"
     assert (root / asset).exists(), f"Missing file {asset}"
 
+# 1a. Verify the security document is reachable from the site footer
+security_doc = root / "security.html"
+assert security_doc.exists(), "Missing security.html"
+for doc in ["security.html", "license.html", "system.html"]:
+    assert f'href="./{doc}"' in html, f"{doc} is not linked from index.html"
+security_html = security_doc.read_text(encoding="utf-8")
+for phrase in ["not a peer-to-peer", "IndexedDB", "Firestore", "AES-256-GCM"]:
+    assert phrase in security_html, f"Missing security disclosure: {phrase}"
+license_html = (root / "license.html").read_text(encoding="utf-8")
+assert "No open-source license has been published" in license_html
+system_html = (root / "system.html").read_text(encoding="utf-8")
+for phrase in ["IndexedDB", "Firestore", "PBKDF2-HMAC-SHA256", "AES-256-GCM"]:
+    assert phrase in system_html, f"Missing system documentation detail: {phrase}"
+
 # 2. Verify all static ES module local imports resolve to existing files
 #    (skip optional gitignored ./firebase-env.js dynamic import)
 for js in (root / "js").glob("*.js"):

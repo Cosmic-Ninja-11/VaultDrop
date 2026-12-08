@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8fb" />
+    <meta
+      name="description"
+      content="A technical overview of VaultDrop's browser encryption, storage modes, and share-link flow."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <title>System Documentation — VaultDrop</title>
+  </head>
+  <body class="security-page">
+    <div class="bg-ambient" aria-hidden="true"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="./" class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <img src="./assets/logo.svg" alt="" width="36" height="36" />
+          </span>
+          <span class="brand-text">
+            <strong>VaultDrop</strong>
+            <span class="badge-ahnu">.ahnu</span>
+          </span>
+        </a>
+        <a class="btn btn-outline btn-sm" href="./">Back to VaultDrop</a>
+      </div>
+    </header>
+
+    <main class="container main-content security-main">
+      <article class="security-document">
+        <header class="security-heading">
+          <span class="chip">SYSTEM DOCUMENTATION</span>
+          <h1>How VaultDrop works</h1>
+          <p>
+            VaultDrop is a static browser application. Media encryption and
+            decryption run in the user's browser; optional share links use
+            browser storage or a configured Firebase project.
+          </p>
+        </header>
+
+        <section class="card security-section">
+          <h2>Components</h2>
+          <ul>
+            <li>
+              <strong>Interface:</strong> <code>index.html</code> and
+              <code>css/styles.css</code> provide the responsive single-page
+              interface for encrypting, decrypting, and managing links.
+            </li>
+            <li>
+              <strong>Application flow:</strong> <code>js/app.js</code> handles
+              file selection, encryption actions, downloads, and share-link
+              interactions.
+            </li>
+            <li>
+              <strong>Cryptography:</strong> <code>js/crypto-ahnu.js</code>
+              uses the browser Web Crypto API to encrypt an
+              <code>.ahnu</code> container with PBKDF2-HMAC-SHA256 key
+              derivation and AES-256-GCM authenticated encryption.
+            </li>
+            <li>
+              <strong>Storage:</strong> <code>js/storage-service.js</code>
+              selects local IndexedDB or Firebase Authentication and Cloud
+              Firestore based on the configured Firebase project.
+            </li>
+          </ul>
+        </section>
+
+        <section class="card security-section">
+          <h2>Data flows</h2>
+          <ol class="security-flow">
+            <li>
+              <strong>Encrypt:</strong> The browser reads the selected media
+              and produces an encrypted <code>.ahnu</code> payload.
+            </li>
+            <li>
+              <strong>Download:</strong> The browser saves the encrypted output
+              locally; no share-link storage is needed.
+            </li>
+            <li>
+              <strong>Create a share link:</strong> The encrypted payload is
+              saved to IndexedDB in Local Sandbox mode or uploaded in chunks to
+              the configured Firestore project. The link identifies the stored
+              share and its expiry.
+            </li>
+            <li>
+              <strong>Open a share link:</strong> The app retrieves the
+              encrypted payload and decrypts it in the recipient's browser
+              after the password is provided.
+            </li>
+          </ol>
+        </section>
+
+        <section class="card security-section">
+          <h2>Operational notes</h2>
+          <ul>
+            <li>
+              Local Sandbox shares exist only in the browser that created them.
+            </li>
+            <li>
+              Cross-device share links require a Firebase configuration and
+              Firestore rules appropriate for the deployment.
+            </li>
+            <li>
+              Share expiry controls application access; backend deletion/TTL
+              must be configured separately.
+            </li>
+            <li>
+              The app does not open a direct peer-to-peer connection between
+              devices.
+            </li>
+          </ul>
+          <p>
+            See the <a href="./security.html">Security page</a> for data
+            handling details and the <a href="./README.md">README</a> for
+            setup and development instructions.
+          </p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <a class="footer-home-link" href="./">VaultDrop home</a>
+        <span class="footer-credit">System documentation</span>
+      </div>
+    </footer>
+  </body>
+</html>
