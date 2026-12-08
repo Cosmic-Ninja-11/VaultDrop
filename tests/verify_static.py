@@ -23,8 +23,20 @@ license_text = (root / "LICENSE").read_text(encoding="utf-8")
 assert "MIT License" in license_text and "Copyright (c) 2026 Anushka Bavge" in license_text
 assert "Permission is hereby granted" in license_text
 system_html = (root / "system.html").read_text(encoding="utf-8")
-for phrase in ["IndexedDB", "Firestore", "PBKDF2-HMAC-SHA256", "AES-256-GCM"]:
+for phrase in [
+    "IndexedDB",
+    "Firestore",
+    "PBKDF2-HMAC-SHA256",
+    "310,000 iterations",
+    "16-byte salt",
+    "12-byte initialization vector",
+    "AES-256-GCM",
+    "authentication tag",
+]:
     assert phrase in system_html, f"Missing system documentation detail: {phrase}"
+readme = (root / "README.md").read_text(encoding="utf-8")
+for phrase in ["310,000 iterations", "16-byte salt", "12-byte IV", "authentication tag"]:
+    assert phrase in readme, f"Missing README encryption detail: {phrase}"
 
 # 2. Verify all static ES module local imports resolve to existing files
 #    (skip optional gitignored ./firebase-env.js dynamic import)

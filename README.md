@@ -12,6 +12,8 @@ VaultDrop is an open-source, zero-knowledge web platform for securely encrypting
   - **Audio:** `.mp3`
 - **Custom `.ahnu` Encrypted File Format**
   - Converts your media into a password-protected `.ahnu` file using **Web Crypto API** (`PBKDF2-HMAC-SHA256` with 310,000 iterations + `AES-256-GCM`).
+  - PBKDF2-HMAC-SHA256 derives a 256-bit AES key from your password and a fresh random 16-byte salt for each container. AES-256-GCM encrypts the payload with a fresh random 12-byte IV and adds an authentication tag to detect tampering.
+  - The salt, IV, ciphertext, and authentication tag are stored in the `.ahnu` container; the password and derived key are not. Use a strong, unique password to protect against guessing.
   - Zero-knowledge design: original filename, MIME type, and file bytes are all encrypted and authenticated inside the `.ahnu` container.
   - Can be opened and decrypted in the VaultDrop Web App (and designed to be cross-compatible with future Android & iOS native apps).
 - **Self-Expiring Share Links (Max 24 Hours)**

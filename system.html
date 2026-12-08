@@ -71,6 +71,26 @@
         </section>
 
         <section class="card security-section">
+          <h2>Encryption technique</h2>
+          <p>
+            PBKDF2-HMAC-SHA256 uses the user's password and a fresh random
+            16-byte salt to derive a 256-bit AES key with 310,000 iterations.
+            The password itself is not saved in the <code>.ahnu</code> file.
+          </p>
+          <p>
+            AES-256-GCM encrypts the media and its metadata using a fresh
+            random 12-byte initialization vector (IV) for each container. GCM
+            also creates an authentication tag; decryption fails if the
+            ciphertext or authenticated data has been changed.
+          </p>
+          <p>
+            The salt and IV are included in the container header so the
+            recipient can derive the same key and decrypt the payload. They
+            are not secret; the password is still required.
+          </p>
+        </section>
+
+        <section class="card security-section">
           <h2>Data flows</h2>
           <ol class="security-flow">
             <li>
