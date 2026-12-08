@@ -18,7 +18,10 @@ security_html = security_doc.read_text(encoding="utf-8")
 for phrase in ["not a peer-to-peer", "IndexedDB", "Firestore", "AES-256-GCM"]:
     assert phrase in security_html, f"Missing security disclosure: {phrase}"
 license_html = (root / "license.html").read_text(encoding="utf-8")
-assert "No open-source license has been published" in license_html
+assert "MIT License" in license_html and "Anushka Bavge" in license_html
+license_text = (root / "LICENSE").read_text(encoding="utf-8")
+assert "MIT License" in license_text and "Copyright (c) 2026 Anushka Bavge" in license_text
+assert "Permission is hereby granted" in license_text
 system_html = (root / "system.html").read_text(encoding="utf-8")
 for phrase in ["IndexedDB", "Firestore", "PBKDF2-HMAC-SHA256", "AES-256-GCM"]:
     assert phrase in system_html, f"Missing system documentation detail: {phrase}"

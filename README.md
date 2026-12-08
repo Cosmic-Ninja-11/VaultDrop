@@ -24,6 +24,12 @@ VaultDrop is an open-source, zero-knowledge web platform for securely encrypting
   - Backed by **Firebase Auth** (Email/Password, Google Sign-In, Anonymous Guest) and **Cloud Firestore** (chunked `.ahnu` storage).
   - Includes a built-in **Local Sandbox Mode** (IndexedDB) so you can test `.ahnu` encryption, decryption, and expiring links immediately before connecting Firebase.
 
+## License
+
+VaultDrop is licensed under the [MIT License](./LICENSE). Copyright (c) 2026
+Anushka Bavge retains copyright ownership; the license grants reuse rights
+subject to its terms.
+
 ---
 
 ## `.ahnu` Binary Format Specification (v1)
