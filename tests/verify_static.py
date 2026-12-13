@@ -43,7 +43,8 @@ for phrase in ["310,000 iterations", "16-byte salt", "12-byte IV", "authenticati
 for js in (root / "js").glob("*.js"):
     txt = js.read_text(encoding="utf-8")
     for m in re.finditer(r"""from\s+['"](\./[^'"]+)['"]""", txt):
-        target = (js.parent / m.group(1)).resolve()
+        import_path = m.group(1).split("?", 1)[0]
+        target = (js.parent / import_path).resolve()
         assert target.exists(), f"Missing import {target} in {js}"
 
 # 3. Verify every $('id') lookup in app.js & ui-components.js exists in index.html

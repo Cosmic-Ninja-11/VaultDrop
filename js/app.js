@@ -7,14 +7,14 @@ import {
   encryptToAhnu,
   decryptFromAhnu,
   inspectAhnuHeader,
-} from './crypto-ahnu.js';
-import { buildZipArchive } from './zip-utils.js';
-import { initCursorRects } from './cursor-rects.js';
+} from './crypto-ahnu.js?v=20261213-documents';
+import { buildZipArchive } from './zip-utils.js?v=20261213-documents';
+import { initCursorRects } from './cursor-rects.js?v=20261213-documents';
 import {
   storageService,
   clampTtlMinutes,
   MAX_SHARE_AHNU_BYTES,
-} from './storage-service.js';
+} from './storage-service.js?v=20261213-documents';
 import {
   formatBytes,
   formatCountdown,
@@ -25,7 +25,7 @@ import {
   getShareUrl,
   getShareIdFromLocation,
   categoryBadge,
-} from './ui-components.js';
+} from './ui-components.js?v=20261213-documents';
 
 const state = {
   encryptFiles: [],
