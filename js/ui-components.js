@@ -170,6 +170,13 @@ export async function renderDecryptedMedia(container, { metadata, fileBytes }) {
     audio.className = 'media-preview-audio';
     wrap.appendChild(audio);
     container.appendChild(wrap);
+  } else if (category === 'document') {
+    container.innerHTML = `
+      <div class="media-fallback-card">
+        <div class="fallback-icon">📄</div>
+        <p><strong>${ext.toUpperCase()} Document Decrypted Successfully</strong></p>
+        <p class="muted-text">Click "Download Original File" below to open this document locally.</p>
+      </div>`;
   }
 
   return () => {
@@ -205,6 +212,8 @@ export function categoryBadge(category) {
       return { icon: '🎬', label: 'Video' };
     case 'audio':
       return { icon: '🎵', label: 'Audio' };
+    case 'document':
+      return { icon: '📄', label: 'Document' };
     default:
       return { icon: '🔐', label: 'Media' };
   }

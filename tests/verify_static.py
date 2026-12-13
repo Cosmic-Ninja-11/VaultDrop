@@ -57,9 +57,9 @@ for js_name in ["app.js", "ui-components.js"]:
         dom_id = m.group(1)
         assert dom_id in html_ids, f"ID '{dom_id}' referenced in {js_name} not found in index.html"
 
-# 4. Verify all required media extensions are present in crypto-ahnu.js and index.html
+# 4. Verify all required media and document extensions are present in crypto-ahnu.js and index.html
 crypto_js = (root / "js" / "crypto-ahnu.js").read_text(encoding="utf-8")
-for ext in [".jpg", ".jpeg", ".png", ".heic", ".mp4", ".mov", ".mkv", ".mp3"]:
+for ext in [".jpg", ".jpeg", ".png", ".heic", ".mp4", ".mov", ".mkv", ".mp3", ".pdf", ".docx", ".pptx"]:
     assert ext in crypto_js, f"Missing {ext} in crypto-ahnu.js"
     assert ext in html, f"Missing {ext} in index.html"
 

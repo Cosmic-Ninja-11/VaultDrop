@@ -52,16 +52,28 @@ export const SUPPORTED_MEDIA = {
     extensions: ['.mp3'],
     mimes: ['audio/mpeg', 'audio/mp3'],
   },
+  document: {
+    label: 'Document',
+    maxMb: 60,
+    maxBytes: 60 * 1024 * 1024,
+    extensions: ['.pdf', '.docx', '.pptx'],
+    mimes: [
+      'application/pdf',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    ],
+  },
 };
 
 export const ALL_SUPPORTED_EXTENSIONS = [
   ...SUPPORTED_MEDIA.photo.extensions,
   ...SUPPORTED_MEDIA.video.extensions,
   ...SUPPORTED_MEDIA.audio.extensions,
+  ...SUPPORTED_MEDIA.document.extensions,
 ];
 
 export const ACCEPT_ATTRIBUTE =
-  '.jpg,.jpeg,.png,.heic,.mp4,.mov,.mkv,.mp3,image/jpeg,image/png,image/heic,image/heif,video/mp4,video/quicktime,video/x-matroska,audio/mpeg';
+  '.jpg,.jpeg,.png,.heic,.mp4,.mov,.mkv,.mp3,.pdf,.docx,.pptx,image/jpeg,image/png,image/heic,image/heif,video/mp4,video/quicktime,video/x-matroska,audio/mpeg,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation';
 
 const MIME_BY_EXT = {
   '.jpg': 'image/jpeg',
@@ -72,6 +84,9 @@ const MIME_BY_EXT = {
   '.mov': 'video/quicktime',
   '.mkv': 'video/x-matroska',
   '.mp3': 'audio/mpeg',
+  '.pdf': 'application/pdf',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
 };
 
 function getCrypto() {
@@ -122,7 +137,7 @@ export function validateMediaFile(file) {
   }
   return {
     valid: false,
-    error: `Unsupported file format "${ext || 'unknown'}". Accepted formats: Photos (.jpg, .jpeg, .png, .heic), Videos (.mp4, .mov, .mkv), Audio (.mp3).`,
+    error: `Unsupported file format "${ext || 'unknown'}". Accepted formats: Photos (.jpg, .jpeg, .png, .heic), Videos (.mp4, .mov, .mkv), Audio (.mp3), Documents (.pdf, .docx, .pptx).`,
   };
 }
 
