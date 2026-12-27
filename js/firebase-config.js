@@ -1,20 +1,17 @@
 /**
  * Firebase Configuration for VaultDrop
  * =====================================
- * Credentials are loaded at runtime in this priority order:
- *  1. Browser localStorage override (set via the in-app "Firebase Setup" modal)
- *  2. Gitignored `js/firebase-env.js` generated from `.env` (via `python scripts/sync_env.py`)
- *     or from GitHub Repository Secrets during GitHub Pages deployment
- *  3. Fallback template below (keep placeholders only when committing to git)
+ * The public web-app config below is the default for this deployment.
+ * A browser localStorage override can still be set through the Firebase Setup modal.
  */
 
 export const DEFAULT_FIREBASE_CONFIG = {
-  apiKey: 'YOUR_FIREBASE_API_KEY',
-  authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-  projectId: 'YOUR_PROJECT_ID',
-  storageBucket: 'YOUR_PROJECT_ID.firebasestorage.app',
-  messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-  appId: 'YOUR_APP_ID',
+  apiKey: 'AIzaSyCctZV2w1_fkc5klIll0jc3v_-qKsWJSdI',
+  authDomain: 'vaultdrop-53c41.firebaseapp.com',
+  projectId: 'vaultdrop-53c41',
+  storageBucket: 'vaultdrop-53c41.firebasestorage.app',
+  messagingSenderId: '167182003690',
+  appId: '1:167182003690:web:37734f6d06effcfcae1693',
 };
 
 const STORAGE_KEY = 'vaultdrop_firebase_config_v1';
@@ -37,7 +34,7 @@ async function loadEnvModuleConfig() {
       return mod.FIREBASE_CONFIG;
     }
   } catch {
-    // js/firebase-env.js is gitignored and optional before running sync_env.py
+    // js/firebase-env.js is optional; the committed config is used by default.
   }
   return null;
 }
