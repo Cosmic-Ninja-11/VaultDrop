@@ -2451,3 +2451,97 @@ input[type='range']#ttl-range-slider::-moz-range-thumb {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* VaultDrop homepage introduction */
+.vault-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(290px, 0.82fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+  padding: clamp(28px, 5vw, 58px) 0 42px;
+}
+.vault-hero-copy { min-width: 0; }
+.vault-hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 9px;
+  color: var(--accent); font: 700 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.12em; margin-bottom: 18px;
+}
+.vault-hero-status {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--cyan); box-shadow: 0 0 0 4px rgba(13,148,136,.10);
+}
+.vault-hero h1 {
+  margin: 0; max-width: 720px;
+  color: var(--text); font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.5vw, 4.65rem);
+  font-weight: 800; line-height: 1.04; letter-spacing: -0.065em;
+}
+.vault-hero h1 span {
+  background: linear-gradient(100deg, var(--accent), var(--cyan));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.vault-hero-description {
+  max-width: 610px; margin: 20px 0 22px;
+  color: var(--text-soft); font-size: clamp(.96rem, 1.4vw, 1.08rem); line-height: 1.8;
+}
+.vault-hero-description strong { color: var(--text); font-family: var(--font-mono); }
+.vault-hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.vault-hero-actions .btn { text-decoration: none; }
+.vault-hero-secondary {
+  color: var(--text-soft); font-size: .88rem; font-weight: 650;
+  text-decoration: none; transition: color .18s ease;
+}
+.vault-hero-secondary:hover { color: var(--accent); }
+.vault-hero-points {
+  display: flex; flex-wrap: wrap; gap: 10px 18px;
+  margin-top: 28px; color: var(--muted); font-size: .76rem; font-weight: 600;
+}
+.vault-hero-points span { display: inline-flex; align-items: center; gap: 6px; }
+.vault-hero-points b { color: var(--accent); font-size: .9rem; }
+.vault-hero-panel {
+  min-width: 0; padding: 23px;
+  border: 1px solid var(--border); border-radius: 20px;
+  background: linear-gradient(150deg, rgba(255,255,255,.98), rgba(248,251,250,.94));
+  box-shadow: 0 20px 55px rgba(15,23,42,.07), 0 2px 8px rgba(15,23,42,.025);
+}
+.vault-panel-top {
+  display: flex; align-items: center; gap: 9px; padding-bottom: 20px;
+  color: var(--muted); font: 700 .67rem/1 var(--font-mono); letter-spacing: .08em;
+}
+.vault-panel-icon {
+  display: grid; place-items: center; width: 30px; height: 30px;
+  border-radius: 9px; background: #ecfdf5; color: var(--accent); font-size: 1.25rem;
+}
+.vault-panel-live {
+  margin-left: auto; padding: 5px 8px; border-radius: 999px;
+  background: #ecfdf5; color: #047857; font-size: .61rem;
+}
+.vault-flow-step { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.vault-flow-number {
+  display: grid; place-items: center; flex: 0 0 36px; height: 36px;
+  border: 1px solid var(--border); border-radius: 11px;
+  color: var(--accent); background: #fff; font: 600 .72rem var(--font-mono);
+}
+.vault-flow-step strong, .vault-flow-step small { display: block; }
+.vault-flow-step strong { color: var(--text); font-size: .88rem; }
+.vault-flow-step small { margin-top: 3px; color: var(--muted); font-size: .74rem; line-height: 1.45; }
+.vault-flow-check, .vault-flow-lock { margin-left: auto; color: var(--accent); font-weight: 700; }
+.vault-flow-line { width: 1px; height: 22px; margin: 4px 0 4px 17px; background: linear-gradient(var(--border-strong), var(--border)); }
+.vault-panel-note {
+  margin: 20px 0 0; padding: 12px 13px; border-radius: 10px;
+  background: #f8fafc; color: var(--muted); font-size: .72rem; line-height: 1.6;
+}
+@media (max-width: 920px) {
+  .vault-hero { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
+  .vault-hero-copy { text-align: center; }
+  .vault-hero-description { margin-left: auto; margin-right: auto; }
+  .vault-hero-actions, .vault-hero-points { justify-content: center; }
+  .vault-hero-panel { width: 100%; max-width: 560px; margin: 0 auto; text-align: left; }
+}
+@media (max-width: 480px) {
+  .vault-hero { padding-top: 22px; padding-bottom: 28px; }
+  .vault-hero h1 { font-size: clamp(2.35rem, 11vw, 3.25rem); }
+  .vault-hero-actions { gap: 14px; }
+  .vault-hero-points { gap: 9px 13px; font-size: .7rem; }
+  .vault-hero-panel { padding: 18px 15px; }
+}
