@@ -122,6 +122,16 @@ code {
   outline-offset: 2px;
 }
 
+.ttl-pill:focus-visible,
+.auth-tab:focus-visible,
+.btn-icon-toggle:focus-visible,
+.social-link:focus-visible,
+.footer-security-link:focus-visible,
+.footer-home-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* ========================================================================== */
 /* Top Navigation                                                             */
 /* ========================================================================== */
